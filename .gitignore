@@ -233,3 +233,5 @@ datasets/
 2-rnn-transformers/data/
 
 3-fine-tuning/artifacts/
+
+4-fast-attention/data/
