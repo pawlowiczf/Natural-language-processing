@@ -73,25 +73,24 @@ def load_wikitext(
 
 
 def wikitext_data(
+    tokenizer: PreTrainedTokenizerBase,
     batch_size: int = 64,
     block_size: int = 1024,
-    tokenizer_name: str = "gpt2",
     num_workers: int = 2,
-) -> tuple[DataLoader, DataLoader, DataLoader, PreTrainedTokenizerBase]:
+) -> tuple[DataLoader, DataLoader, DataLoader]:
     """
     Builds the train, validation and test loaders for language modeling on WikiText-103.
     The train loader shuffles with a fixed seed, so every experiment sees the same batch order.
 
     Args:
+        tokenizer: Tokenizer used to convert text into token ids.
         batch_size: Number of blocks in a batch.
         block_size: Number of tokens in every block.
-        tokenizer_name: Name of the pretrained tokenizer on the Hugging Face Hub.
         num_workers: Number of DataLoader worker processes.
 
     Returns:
-        A tuple (dl_train, dl_val, dl_test, tokenizer).
+        A tuple (dl_train, dl_val, dl_test).
     """
-    tokenizer = AutoTokenizer.from_pretrained(tokenizer_name)
     ds = load_wikitext(tokenizer, block_size)
 
     g = torch.Generator()
@@ -117,8 +116,11 @@ def wikitext_data(
         make_loader("train", train=True),
         make_loader("validation", train=False),
         make_loader("test", train=False),
-        tokenizer,
     )
+
+
+def get_tokenizer(tokenizer_name: str) -> PreTrainedTokenizerBase:
+    return AutoTokenizer.from_pretrained(tokenizer_name)
 
 
 if __name__ == "__main__":

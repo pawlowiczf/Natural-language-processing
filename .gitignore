@@ -235,3 +235,5 @@ datasets/
 3-fine-tuning/artifacts/
 
 4-fast-attention/data/
+4-fast-attention/results
+4-fast-attention/checkpoints
